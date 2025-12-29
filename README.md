@@ -36,8 +36,10 @@ Penn GeoGuessr is a Java-based geography game inspired by GeoGuessr. Players are
 - Data classes (`Guess`, `HighScore`) encapsulate game data and scoring logic  
 
 ## How to Run
-From the project root directory:
+
+This project uses Git LFS for image assets. After cloning the repository, make sure Git LFS is initialized and the assets are pulled.
 
 ```bash
-javac src/*.java
-java src.RunPennGeoguesser
+git lfs install
+git lfs pull
+
