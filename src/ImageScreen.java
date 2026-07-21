@@ -29,7 +29,6 @@ public class ImageScreen {
             "assets/228-192.png",
             "assets/247-233.png",
             "assets/303-218.png",
-            "assets/324-230.png",
             "assets/330-226.png",
             "assets/382-211.png",
             "assets/383-223.png",

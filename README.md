@@ -1,46 +1,81 @@
 # Penn GeoGuessr
 
-## Overview
-Penn GeoGuessr is a Java-based geography game inspired by GeoGuessr. Players are shown images taken around the University of Pennsylvania campus and must guess the corresponding location on a campus map. Scores are calculated based on how close the player’s guess is to the correct location.
+A GeoGuessr-style geography game for the University of Pennsylvania campus, built in Java Swing. Players are shown a photo taken somewhere on Penn's campus, then guess where it was taken by clicking on a campus map. The closer the guess, the higher the score.
 
-## Features
-- Image-based guessing game using real Penn campus locations  
-- Multiple game screens including start, image preview, guessing, score, and final score views  
-- Distance-based scoring system  
-- Difficulty modes (Easy, Medium, Hard) that affect gameplay  
-- High score tracking across game sessions  
-- Ability to save and resume a game mid-session  
-
-## Tech Stack
-- Java  
-- Java Swing / AWT for the graphical user interface  
-- Object-oriented programming principles  
-
-## Technical Highlights
-- Used Java Collections (`List`, `Map`) to manage dynamic game state, user guesses, and image selection  
-- Implemented file I/O to save and restore full mid-game state, allowing players to quit and later resume gameplay  
-- Processed images using 2D pixel arrays to apply grayscale transformations in hard difficulty mode  
-- Separated core game logic from GUI components to improve testability and maintainability  
-- Wrote unit tests to validate core game logic independently of the user interface  
+<p align="center">
+  <img src="screenshots/02-image-screen.png" alt="A round in progress — memorize the location before the timer runs out" width="600">
+</p>
 
 ## Gameplay
-- Players are shown an image from the Penn campus for a limited time  
-- After the image disappears, players click on a campus map to make a guess  
-- Scores are computed based on distance from the correct location  
-- Difficulty modes change image visibility and processing behavior  
 
-## Project Structure
-- `RunPennGeoguesser` serves as the entry point for the application  
-- `GameFlow` acts as the central controller, managing game state and screen transitions  
-- Individual screen classes (`StartScreen`, `ImageScreen`, `GuessScreen`, `ScoreScreen`, `FinalScoreScreen`) handle UI rendering and user interaction  
-- Data classes (`Guess`, `HighScore`) encapsulate game data and scoring logic  
+Each game is 3 rounds:
+
+1. A campus photo appears for a few seconds (how long depends on difficulty).
+2. When time runs out, the photo disappears and the campus map appears.
+3. Click the map where you think the photo was taken — scoring is distance-based, up to 5,000 points per round.
+
+| Difficulty | Viewing time | Image |
+|------------|--------------|-------|
+| Easy       | 15 seconds   | Full color |
+| Medium     | 10 seconds   | Full color |
+| Hard       | 5 seconds    | Black & white |
+
+## Screenshots
+
+| Start screen | Guess on the map |
+|---|---|
+| ![Start screen](screenshots/01-start-screen.png) | ![Guess screen](screenshots/04-guess-screen.png) |
+
+| Hard mode (black & white) | Round score | Final score |
+|---|---|---|
+| ![Hard mode](screenshots/03-image-screen-hard.png) | ![Score screen](screenshots/05-score-screen.png) | ![Final score](screenshots/06-final-score-screen.png) |
+
+## Features
+
+- Image-based guessing game using real Penn campus photos
+- Distance-based scoring system (up to 5,000 points per round)
+- Three difficulty modes that change viewing time and image processing
+- Hard mode converts photos to black & white via 2D pixel-array processing
+- High score tracking across game sessions
+- Save mid-game and resume later ("Continue prev" on the start screen)
 
 ## How to Run
 
-This project uses Git LFS for image assets. After cloning the repository, make sure Git LFS is initialized and the assets are pulled. The main entry point for the application is `Game.java`.
-
+**Requirements:** Java 11+ and [Git LFS](https://git-lfs.com) (the campus photos are stored with LFS).
 
 ```bash
 git lfs install
-git lfs pull
+git clone https://github.com/Marcomercader/PennGeoguessr.git
+cd PennGeoguessr
+./run.sh
+```
 
+Or compile and run manually:
+
+```bash
+javac -d out $(find src -name '*.java' ! -name 'TestEverything.java')
+java -cp out org.cis1200.Game
+```
+
+Run from the repository root — the game loads images from the relative `assets/` folder.
+
+## Tech Stack
+
+- Java
+- Java Swing / AWT for the graphical user interface
+- Object-oriented programming principles
+
+## Technical Highlights
+
+- Used Java Collections (`List`, `Map`) to manage dynamic game state, user guesses, and image selection
+- Implemented file I/O to save and restore full mid-game state, allowing players to quit and later resume gameplay
+- Processed images using 2D pixel arrays to apply grayscale transformations in hard difficulty mode
+- Separated core game logic from GUI components to improve testability and maintainability
+- Wrote unit tests to validate core game logic independently of the user interface (`TestEverything.java`, requires JUnit)
+
+## Project Structure
+
+- `Game` — entry point for the application
+- `GameFlow` — central controller managing game state and screen transitions
+- `StartScreen`, `ImageScreen`, `GuessScreen`, `ScoreScreen`, `FinalScoreScreen` — UI rendering and user interaction for each phase of the game
+- `Guess`, `HighScore` — data classes encapsulating game data and scoring logic
